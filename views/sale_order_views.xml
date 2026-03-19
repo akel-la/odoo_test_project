@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_order_from_inherit_akel_la" model="ir.ui.view">
+        <field name="name">sale.order.form.inherit.akel.la</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+
+            <xpath expr="//field[@name='partner_id']" position="after">
+                <field name="issuing_officer_id"/>
+            </xpath>
+
+            <xpath expr="//group[@name='order_details']" position="inside">
+<!--
+                <field name="new_field"
+                  invisible="state == 'sale'"
+                  readonly="state == 'sent'"/>
+-->
+                <field name="new_field"
+                       readonly="state == 'sent'"
+                       invisible="state in ['sale', 'done']"/>
+
+            </xpath>
+        
+        </field>
+    </record>
+</odoo>
+              
+              
+              
+      

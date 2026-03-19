@@ -1,0 +1,291 @@
+odoo-1  | 2026-03-18 13:20:35,012 1 INFO ? odoo: Odoo version 18.0-20260305 
+odoo-1  | 2026-03-18 13:20:35,012 1 INFO ? odoo: Using configuration file at /etc/odoo/odoo.conf 
+odoo-1  | 2026-03-18 13:20:35,012 1 INFO ? odoo: addons paths: ['/usr/lib/python3/dist-packages/odoo/addons', '/var/lib/odoo/addons/18.0', '/mnt/extra-addons'] 
+odoo-1  | 2026-03-18 13:20:35,012 1 INFO ? odoo: database: odoo@db:5432 
+odoo-1  | Warn: Can't find .pfb for face 'Courier'
+odoo-1  | 2026-03-18 13:20:35,275 1 INFO ? odoo.addons.base.models.ir_actions_report: Will use the Wkhtmltopdf binary at /usr/local/bin/wkhtmltopdf 
+odoo-1  | 2026-03-18 13:20:35,284 1 INFO ? odoo.addons.base.models.ir_actions_report: Will use the Wkhtmltoimage binary at /usr/local/bin/wkhtmltoimage 
+odoo-1  | 2026-03-18 13:20:35,490 1 INFO ? odoo.service.server: HTTP service (werkzeug) running on 9d9f5f5b73ee:8069 
+odoo-1  | 2026-03-18 13:21:10,338 1 INFO ? werkzeug: 172.20.0.1 - - [18/Mar/2026 13:21:10] "GET /websocket?version=18.0-7 HTTP/1.1" 404 - 1 0.003 0.045
+odoo-1  | 2026-03-18 13:22:08,925 1 INFO ? werkzeug: 172.20.0.1 - - [18/Mar/2026 13:22:08] "GET /websocket?version=18.0-7 HTTP/1.1" 404 - 1 0.002 0.020
+odoo-1  | 2026-03-18 13:23:09,785 1 INFO ? werkzeug: 172.20.0.1 - - [18/Mar/2026 13:23:09] "GET /websocket?version=18.0-7 HTTP/1.1" 404 - 1 0.002 0.019
+odoo-1  | 2026-03-18 13:23:53,062 1 INFO ? werkzeug: 172.20.0.1 - - [18/Mar/2026 13:23:53] "GET / HTTP/1.1" 303 - 1 0.003 0.028
+odoo-1  | 2026-03-18 13:23:53,125 1 INFO ? werkzeug: 172.20.0.1 - - [18/Mar/2026 13:23:53] "GET /odoo HTTP/1.1" 303 - 2 0.004 0.039
+odoo-1  | 2026-03-18 13:23:55,166 1 INFO ? werkzeug: 172.20.0.1 - - [18/Mar/2026 13:23:55] "GET /web/database/selector HTTP/1.1" 200 - 2 0.006 2.024
+odoo-1  | 2026-03-18 13:25:04,046 1 INFO None odoo.service.db: Create database `spam`. 
+odoo-1  | 2026-03-18 13:25:07,242 1 INFO None odoo.modules.loading: loading 1 modules... 
+odoo-1  | 2026-03-18 13:25:07,243 1 INFO None odoo.modules.loading: Loading module base (1/1) 
+odoo-1  | 2026-03-18 13:25:07,302 1 INFO None odoo.modules.registry: module base: creating or updating database tables 
+odoo-1  | 2026-03-18 13:25:13,590 1 INFO None odoo.models: Prepare computation of ir.module.module.menus_by_module 
+odoo-1  | 2026-03-18 13:25:13,591 1 INFO None odoo.models: Prepare computation of ir.module.module.reports_by_module 
+odoo-1  | 2026-03-18 13:25:13,591 1 INFO None odoo.models: Prepare computation of ir.module.module.views_by_module 
+odoo-1  | 2026-03-18 13:25:15,698 1 INFO None odoo.models: Prepare computation of res.partner.user_id 
+odoo-1  | 2026-03-18 13:25:15,698 1 INFO None odoo.models: Prepare computation of res.partner.commercial_partner_id 
+odoo-1  | 2026-03-18 13:25:15,698 1 INFO None odoo.models: Prepare computation of res.partner.complete_name 
+odoo-1  | 2026-03-18 13:25:15,698 1 INFO None odoo.models: Prepare computation of res.partner.company_registry 
+odoo-1  | 2026-03-18 13:25:15,698 1 INFO None odoo.models: Prepare computation of res.partner.commercial_company_name 
+odoo-1  | 2026-03-18 13:25:15,698 1 INFO None odoo.models: Prepare computation of res.partner.partner_share 
+odoo-1  | 2026-03-18 13:25:16,203 1 INFO None odoo.models: Prepare computation of res.currency.decimal_places 
+odoo-1  | 2026-03-18 13:25:16,527 1 INFO None odoo.models: Prepare computation of res.company.uses_default_logo 
+odoo-1  | 2026-03-18 13:25:16,527 1 INFO None odoo.models: Prepare computation of res.company.logo_web 
+odoo-1  | 2026-03-18 13:25:16,556 1 INFO None odoo.models: Computing parent_path for table res_company... 
+odoo-1  | 2026-03-18 13:25:16,817 1 INFO None odoo.models: Prepare computation of res.users.signature 
+odoo-1  | 2026-03-18 13:25:16,818 1 INFO None odoo.models: Prepare computation of res.users.share 
+odoo-1  | 2026-03-18 13:25:25,683 1 INFO None odoo.modules.loading: loading base/data/res_bank.xml 
+odoo-1  | 2026-03-18 13:25:25,691 1 INFO None odoo.modules.loading: loading base/data/res.lang.csv 
+odoo-1  | 2026-03-18 13:25:25,750 1 INFO None odoo.modules.loading: loading base/data/res_lang_data.xml 
+odoo-1  | 2026-03-18 13:25:25,803 1 INFO None odoo.modules.loading: loading base/data/res_partner_data.xml 
+odoo-1  | 2026-03-18 13:25:25,882 1 INFO None odoo.modules.loading: loading base/data/res_currency_data.xml 
+odoo-1  | 2026-03-18 13:25:26,534 1 INFO None odoo.modules.loading: loading base/data/res_company_data.xml 
+odoo-1  | 2026-03-18 13:25:26,545 1 INFO None odoo.modules.loading: loading base/data/res_users_data.xml 
+odoo-1  | 2026-03-18 13:25:28,343 1 INFO None odoo.modules.loading: loading base/data/report_paperformat_data.xml 
+odoo-1  | 2026-03-18 13:25:28,353 1 INFO None odoo.modules.loading: loading base/data/res_country_data.xml 
+odoo-1  | 2026-03-18 13:25:28,926 1 INFO None odoo.modules.loading: loading base/data/ir_demo_data.xml 
+odoo-1  | 2026-03-18 13:25:28,942 1 INFO None odoo.modules.loading: loading base/security/base_groups.xml 
+odoo-1  | 2026-03-18 13:25:29,397 1 INFO None odoo.modules.loading: loading base/security/base_security.xml 
+odoo-1  | 2026-03-18 13:25:29,599 1 INFO None odoo.modules.loading: loading base/views/base_menus.xml 
+odoo-1  | 2026-03-18 13:25:29,691 1 INFO None odoo.modules.loading: loading base/views/decimal_precision_views.xml 
+odoo-1  | 2026-03-18 13:25:29,714 1 INFO None odoo.modules.loading: loading base/views/res_config_views.xml 
+odoo-1  | 2026-03-18 13:25:29,724 1 INFO None odoo.modules.loading: loading base/data/res.country.state.csv 
+odoo-1  | 2026-03-18 13:25:30,805 1 INFO None odoo.modules.loading: loading base/views/ir_actions_views.xml 
+odoo-1  | 2026-03-18 13:25:31,009 1 INFO None odoo.modules.loading: loading base/views/ir_asset_views.xml 
+odoo-1  | 2026-03-18 13:25:31,037 1 INFO None odoo.modules.loading: loading base/views/ir_config_parameter_views.xml 
+odoo-1  | 2026-03-18 13:25:31,063 1 INFO None odoo.modules.loading: loading base/views/ir_cron_views.xml 
+odoo-1  | 2026-03-18 13:25:31,101 1 INFO None odoo.modules.loading: loading base/views/ir_cron_trigger_views.xml 
+odoo-1  | 2026-03-18 13:25:31,126 1 INFO None odoo.modules.loading: loading base/views/ir_filters_views.xml 
+odoo-1  | 2026-03-18 13:25:31,152 1 INFO None odoo.modules.loading: loading base/views/ir_mail_server_views.xml 
+odoo-1  | 2026-03-18 13:25:31,182 1 INFO None odoo.modules.loading: loading base/views/ir_model_views.xml 
+odoo-1  | 2026-03-18 13:25:31,391 1 INFO None odoo.modules.loading: loading base/views/ir_attachment_views.xml 
+odoo-1  | 2026-03-18 13:25:31,420 1 INFO None odoo.modules.loading: loading base/views/ir_rule_views.xml 
+odoo-1  | 2026-03-18 13:25:31,449 1 INFO None odoo.modules.loading: loading base/views/ir_sequence_views.xml 
+odoo-1  | 2026-03-18 13:25:31,478 1 INFO None odoo.modules.loading: loading base/views/ir_ui_menu_views.xml 
+odoo-1  | 2026-03-18 13:25:31,504 1 INFO None odoo.modules.loading: loading base/views/ir_ui_view_views.xml 
+odoo-1  | 2026-03-18 13:25:31,570 1 INFO None odoo.modules.loading: loading base/views/ir_default_views.xml 
+odoo-1  | 2026-03-18 13:25:31,598 1 INFO None odoo.modules.loading: loading base/data/ir_config_parameter_data.xml 
+odoo-1  | 2026-03-18 13:25:31,602 1 INFO None odoo.modules.loading: loading base/data/ir_cron_data.xml 
+odoo-1  | 2026-03-18 13:25:31,617 1 INFO None odoo.modules.loading: loading base/report/ir_model_report.xml 
+odoo-1  | 2026-03-18 13:25:31,624 1 INFO None odoo.modules.loading: loading base/report/ir_model_templates.xml 
+odoo-1  | 2026-03-18 13:25:31,637 1 INFO None odoo.modules.loading: loading base/views/ir_logging_views.xml 
+odoo-1  | 2026-03-18 13:25:31,661 1 INFO None odoo.modules.loading: loading base/views/ir_qweb_widget_templates.xml 
+odoo-1  | 2026-03-18 13:25:31,678 1 INFO None odoo.modules.loading: loading base/views/ir_module_views.xml 
+odoo-1  | 2026-03-18 13:25:31,750 1 INFO None odoo.modules.loading: loading base/data/ir_module_category_data.xml 
+odoo-1  | 2026-03-18 13:25:31,852 1 INFO None odoo.modules.loading: loading base/data/ir_module_module.xml 
+odoo-1  | 2026-03-18 13:25:31,941 1 INFO None odoo.modules.loading: loading base/report/ir_module_reports.xml 
+odoo-1  | 2026-03-18 13:25:31,946 1 INFO None odoo.modules.loading: loading base/report/ir_module_report_templates.xml 
+odoo-1  | 2026-03-18 13:25:31,956 1 INFO None odoo.modules.loading: loading base/wizard/base_module_update_views.xml 
+odoo-1  | 2026-03-18 13:25:31,977 1 INFO None odoo.modules.loading: loading base/wizard/base_language_install_views.xml 
+odoo-1  | 2026-03-18 13:25:31,995 1 INFO None odoo.modules.loading: loading base/wizard/base_import_language_views.xml 
+odoo-1  | 2026-03-18 13:25:32,010 1 INFO None odoo.modules.loading: loading base/wizard/base_module_upgrade_views.xml 
+odoo-1  | 2026-03-18 13:25:32,035 1 INFO None odoo.modules.loading: loading base/wizard/base_module_uninstall_views.xml 
+odoo-1  | 2026-03-18 13:25:32,050 1 INFO None odoo.modules.loading: loading base/wizard/base_export_language_views.xml 
+odoo-1  | 2026-03-18 13:25:32,068 1 INFO None odoo.modules.loading: loading base/wizard/base_partner_merge_views.xml 
+odoo-1  | 2026-03-18 13:25:32,091 1 INFO None odoo.modules.loading: loading base/data/ir_demo_failure_data.xml 
+odoo-1  | 2026-03-18 13:25:32,113 1 INFO None odoo.modules.loading: loading base/views/ir_profile_views.xml 
+odoo-1  | 2026-03-18 13:25:32,145 1 INFO None odoo.modules.loading: loading base/views/res_company_views.xml 
+odoo-1  | 2026-03-18 13:25:32,178 1 INFO None odoo.modules.loading: loading base/views/res_lang_views.xml 
+odoo-1  | 2026-03-18 13:25:32,209 1 INFO None odoo.modules.loading: loading base/views/res_partner_views.xml 
+odoo-1  | 2026-03-18 13:25:32,355 1 INFO None odoo.modules.loading: loading base/views/res_bank_views.xml 
+odoo-1  | 2026-03-18 13:25:32,399 1 INFO None odoo.modules.loading: loading base/views/res_country_views.xml 
+odoo-1  | 2026-03-18 13:25:32,457 1 INFO None odoo.modules.loading: loading base/views/res_currency_views.xml 
+odoo-1  | 2026-03-18 13:25:32,508 1 INFO None odoo.modules.loading: loading base/views/res_users_views.xml 
+odoo-1  | 2026-03-18 13:25:32,678 1 INFO None odoo.modules.loading: loading base/views/res_device_views.xml 
+odoo-1  | 2026-03-18 13:25:32,707 1 INFO None odoo.modules.loading: loading base/views/res_users_identitycheck_views.xml 
+odoo-1  | 2026-03-18 13:25:32,716 1 INFO None odoo.modules.loading: loading base/views/res_config_settings_views.xml 
+odoo-1  | 2026-03-18 13:25:32,729 1 INFO None odoo.modules.loading: loading base/views/report_paperformat_views.xml 
+odoo-1  | 2026-03-18 13:25:32,762 1 INFO None odoo.modules.loading: loading base/security/ir.model.access.csv 
+odoo-1  | 2026-03-18 13:25:33,123 1 INFO None odoo.modules.loading: Module base loaded in 25.88s, 8197 queries (+8197 other) 
+odoo-1  | 2026-03-18 13:25:33,124 1 INFO None odoo.modules.loading: 1 modules loaded in 25.88s, 8197 queries (+8197 extra) 
+odoo-1  | 2026-03-18 13:25:33,195 1 INFO None odoo.modules.loading: updating modules list 
+odoo-1  | 2026-03-18 13:25:33,195 1 INFO None odoo.addons.base.models.ir_module: ALLOW access to module.update_list on [] to user __system__ #1 via n/a 
+odoo-1  | 2026-03-18 13:25:34,174 1 INFO None odoo.modules.loading: loading 12 modules... 
+odoo-1  | 2026-03-18 13:25:34,175 1 INFO None odoo.modules.loading: Loading module web (2/12) 
+odoo-1  | 2026-03-18 13:25:34,215 1 INFO None odoo.modules.registry: module web: creating or updating database tables 
+odoo-1  | 2026-03-18 13:25:35,364 1 INFO None odoo.modules.loading: loading web/security/ir.model.access.csv 
+odoo-1  | 2026-03-18 13:25:35,377 1 INFO None odoo.modules.loading: loading web/views/webclient_templates.xml 
+odoo-1  | 2026-03-18 13:25:35,460 1 INFO None odoo.modules.loading: loading web/views/report_templates.xml 
+odoo-1  | 2026-03-18 13:25:35,594 1 INFO None odoo.modules.loading: loading web/views/base_document_layout_views.xml 
+odoo-1  | 2026-03-18 13:25:35,612 1 INFO None odoo.modules.loading: loading web/views/partner_view.xml 
+odoo-1  | 2026-03-18 13:25:35,621 1 INFO None odoo.modules.loading: loading web/views/speedscope_template.xml 
+odoo-1  | 2026-03-18 13:25:35,627 1 INFO None odoo.modules.loading: loading web/views/neutralize_views.xml 
+odoo-1  | 2026-03-18 13:25:35,635 1 INFO None odoo.modules.loading: loading web/data/ir_attachment.xml 
+odoo-1  | 2026-03-18 13:25:35,641 1 INFO None odoo.modules.loading: loading web/data/report_layout.xml 
+odoo-1  | 2026-03-18 13:25:35,759 1 INFO None odoo.modules.loading: Module web loaded in 1.58s, 1104 queries (+1104 other) 
+odoo-1  | 2026-03-18 13:25:35,760 1 INFO None odoo.modules.loading: Loading module auth_totp (3/12) 
+odoo-1  | 2026-03-18 13:25:35,809 1 INFO None odoo.modules.registry: module auth_totp: creating or updating database tables 
+odoo-1  | 2026-03-18 13:25:36,169 1 INFO None odoo.modules.loading: loading auth_totp/security/security.xml 
+odoo-1  | 2026-03-18 13:25:36,210 1 INFO None odoo.modules.loading: loading auth_totp/security/ir.model.access.csv 
+odoo-1  | 2026-03-18 13:25:36,222 1 INFO None odoo.modules.loading: loading auth_totp/data/ir_action_data.xml 
+odoo-1  | 2026-03-18 13:25:36,231 1 INFO None odoo.modules.loading: loading auth_totp/views/res_users_views.xml 
+odoo-1  | 2026-03-18 13:25:36,275 1 INFO None odoo.modules.loading: loading auth_totp/views/templates.xml 
+odoo-1  | 2026-03-18 13:25:36,283 1 INFO None odoo.modules.loading: loading auth_totp/wizard/auth_totp_wizard_views.xml 
+odoo-1  | 2026-03-18 13:25:36,428 1 INFO None odoo.modules.loading: Module auth_totp loaded in 0.67s, 188 queries (+188 other) 
+odoo-1  | 2026-03-18 13:25:36,428 1 INFO None odoo.modules.loading: Loading module base_import (4/12) 
+odoo-1  | 2026-03-18 13:25:36,646 1 INFO None odoo.modules.registry: module base_import: creating or updating database tables 
+odoo-1  | 2026-03-18 13:25:37,848 1 INFO None odoo.modules.loading: loading base_import/security/ir.model.access.csv 
+odoo-1  | 2026-03-18 13:25:37,887 1 INFO None odoo.modules.loading: Module base_import loaded in 1.46s, 881 queries (+881 other) 
+odoo-1  | 2026-03-18 13:25:37,887 1 INFO None odoo.modules.loading: Loading module base_import_module (5/12) 
+odoo-1  | 2026-03-18 13:25:37,926 1 INFO None odoo.modules.registry: module base_import_module: creating or updating database tables 
+odoo-1  | 2026-03-18 13:25:38,290 1 INFO None odoo.modules.loading: loading base_import_module/security/ir.model.access.csv 
+odoo-1  | 2026-03-18 13:25:38,302 1 INFO None odoo.modules.loading: loading base_import_module/views/base_import_module_view.xml 
+odoo-1  | 2026-03-18 13:25:38,328 1 INFO None odoo.modules.loading: loading base_import_module/views/ir_module_views.xml 
+odoo-1  | 2026-03-18 13:25:38,425 1 INFO None odoo.modules.loading: Module base_import_module loaded in 0.54s, 164 queries (+164 other) 
+odoo-1  | 2026-03-18 13:25:38,425 1 INFO None odoo.modules.loading: Loading module base_setup (6/12) 
+odoo-1  | 2026-03-18 13:25:38,463 1 INFO None odoo.modules.registry: module base_setup: creating or updating database tables 
+odoo-1  | 2026-03-18 13:25:38,537 1 INFO None odoo.modules.loading: loading base_setup/data/base_setup_data.xml 
+odoo-1  | 2026-03-18 13:25:38,547 1 INFO None odoo.modules.loading: loading base_setup/views/res_config_settings_views.xml 
+odoo-1  | 2026-03-18 13:25:38,599 1 INFO None odoo.modules.loading: loading base_setup/views/res_partner_views.xml 
+odoo-1  | 2026-03-18 13:25:38,634 1 INFO None odoo.modules.loading: Module base_setup loaded in 0.21s, 154 queries (+154 other) 
+odoo-1  | 2026-03-18 13:25:38,634 1 INFO None odoo.modules.loading: Loading module bus (7/12) 
+odoo-1  | 2026-03-18 13:25:38,683 1 INFO None odoo.modules.registry: module bus: creating or updating database tables 
+odoo-1  | 2026-03-18 13:25:39,267 1 INFO None odoo.modules.loading: loading bus/security/ir.model.access.csv 
+odoo-1  | 2026-03-18 13:25:39,298 1 INFO None odoo.modules.loading: Module bus loaded in 0.66s, 165 queries (+165 other) 
+odoo-1  | 2026-03-18 13:25:39,298 1 INFO None odoo.modules.loading: Loading module web_tour (8/12) 
+odoo-1  | 2026-03-18 13:25:39,334 1 INFO None odoo.modules.registry: module web_tour: creating or updating database tables 
+odoo-1  | 2026-03-18 13:25:39,343 1 INFO None odoo.models: Prepare computation of res.users.tour_enabled 
+odoo-1  | 2026-03-18 13:25:39,706 1 INFO None odoo.modules.loading: loading web_tour/security/ir.model.access.csv 
+odoo-1  | 2026-03-18 13:25:39,723 1 INFO None odoo.modules.loading: loading web_tour/views/tour_views.xml 
+odoo-1  | 2026-03-18 13:25:39,762 1 INFO None odoo.modules.loading: loading web_tour/views/res_users_views.xml 
+odoo-1  | 2026-03-18 13:25:39,866 1 INFO None odoo.modules.loading: Module web_tour loaded in 0.57s, 188 queries (+188 other) 
+odoo-1  | 2026-03-18 13:25:39,866 1 INFO None odoo.modules.loading: Loading module html_editor (9/12) 
+odoo-1  | 2026-03-18 13:25:39,995 1 INFO None odoo.modules.registry: module html_editor: creating or updating database tables 
+odoo-1  | 2026-03-18 13:25:40,093 1 INFO None odoo.modules.loading: Module html_editor loaded in 0.23s, 46 queries (+46 other) 
+odoo-1  | 2026-03-18 13:25:40,093 1 INFO None odoo.modules.loading: Loading module iap (10/12) 
+odoo-1  | 2026-03-18 13:25:40,130 1 INFO None odoo.modules.registry: module iap: creating or updating database tables 
+odoo-1  | 2026-03-18 13:25:40,905 1 INFO None odoo.modules.loading: loading iap/data/services.xml 
+odoo-1  | 2026-03-18 13:25:40,913 1 INFO None odoo.modules.loading: loading iap/security/ir.model.access.csv 
+odoo-1  | 2026-03-18 13:25:40,932 1 INFO None odoo.modules.loading: loading iap/security/ir_rule.xml 
+odoo-1  | 2026-03-18 13:25:40,942 1 INFO None odoo.modules.loading: loading iap/views/iap_views.xml 
+odoo-1  | 2026-03-18 13:25:40,976 1 INFO None odoo.modules.loading: loading iap/views/res_config_settings.xml 
+odoo-1  | 2026-03-18 13:25:41,018 1 INFO None odoo.modules.loading: Module iap loaded in 0.93s, 183 queries (+183 other) 
+odoo-1  | 2026-03-18 13:25:41,018 1 INFO None odoo.modules.loading: Loading module web_editor (11/12) 
+odoo-1  | 2026-03-18 13:25:41,081 1 INFO None odoo.modules.registry: module web_editor: creating or updating database tables 
+odoo-1  | 2026-03-18 13:25:42,416 1 INFO None odoo.modules.loading: loading web_editor/security/ir.model.access.csv 
+odoo-1  | 2026-03-18 13:25:42,431 1 INFO None odoo.modules.loading: loading web_editor/data/editor_assets.xml 
+odoo-1  | 2026-03-18 13:25:42,437 1 INFO None odoo.modules.loading: loading web_editor/views/editor.xml 
+odoo-1  | 2026-03-18 13:25:42,459 1 INFO None odoo.modules.loading: loading web_editor/views/snippets.xml 
+odoo-1  | 2026-03-18 13:25:42,570 1 INFO None odoo.modules.loading: Module web_editor loaded in 1.55s, 1015 queries (+1015 other) 
+odoo-1  | 2026-03-18 13:25:42,570 1 INFO None odoo.modules.loading: Loading module web_unsplash (12/12) 
+odoo-1  | 2026-03-18 13:25:42,610 1 INFO None odoo.modules.registry: module web_unsplash: creating or updating database tables 
+odoo-1  | 2026-03-18 13:25:42,693 1 INFO None odoo.modules.loading: loading web_unsplash/views/res_config_settings_view.xml 
+odoo-1  | 2026-03-18 13:25:42,742 1 INFO None odoo.modules.loading: Module web_unsplash loaded in 0.17s, 98 queries (+98 other) 
+odoo-1  | 2026-03-18 13:25:42,743 1 INFO None odoo.modules.loading: 12 modules loaded in 8.57s, 4186 queries (+4186 extra) 
+odoo-1  | 2026-03-18 13:25:43,125 1 INFO None odoo.modules.loading: Modules loaded. 
+odoo-1  | 2026-03-18 13:25:43,144 1 INFO None odoo.modules.registry: Registry changed, signaling through the database 
+odoo-1  | 2026-03-18 13:25:43,146 1 INFO None odoo.modules.registry: Registry loaded in 35.926s 
+odoo-1  | 2026-03-18 13:25:45,045 1 INFO None odoo.addons.base.models.res_users: Login successful for db:spam login:a.l.e.k.s.e.y.u@mail.ru from 172.20.0.1 
+odoo-1  | 2026-03-18 13:25:45,059 1 INFO None werkzeug: 172.20.0.1 - - [18/Mar/2026 13:25:45] "POST /web/database/create HTTP/1.1" 303 - 19134 29.458 15.169
+odoo-1  | 2026-03-18 13:25:45,075 1 INFO spam odoo.addons.base.models.ir_http: Generating routing map for key None 
+odoo-1  | 2026-03-18 13:25:45,158 1 INFO spam werkzeug: 172.20.0.1 - - [18/Mar/2026 13:25:45] "GET /odoo HTTP/1.1" 303 - 7 0.004 0.081
+odoo-1  | 2026-03-18 13:25:45,350 1 INFO spam werkzeug: 172.20.0.1 - - [18/Mar/2026 13:25:45] "GET /web/login?redirect=/odoo? HTTP/1.1" 200 - 55 0.027 0.158
+odoo-1  | 2026-03-18 13:25:45,397 1 INFO spam werkzeug: 172.20.0.1 - - [18/Mar/2026 13:25:45] "GET /web/binary/company_logo HTTP/1.1" 200 - 5 0.005 0.010
+odoo-1  | 2026-03-18 13:25:45,630 1 INFO spam werkzeug: 172.20.0.1 - - [18/Mar/2026 13:25:45] "GET /web/webclient/translations/1773840345615 HTTP/1.1" 200 - 5 0.002 0.008
+odoo-1  | 2026-03-18 13:26:35,908 1 INFO spam odoo.addons.base.models.ir_cron: Job 'Base: Auto-vacuum internal data' (1) starting 
+odoo-1  | 2026-03-18 13:26:35,940 1 INFO spam odoo.addons.base.models.ir_attachment: filestore gc 10 checked, 0 removed 
+odoo-1  | 2026-03-18 13:26:35,989 1 INFO spam odoo.addons.base.models.res_users: GC'd 0 user log entries 
+odoo-1  | 2026-03-18 13:26:35,998 1 INFO spam odoo.addons.base.models.res_users: GC 'res.users.apikeys' delete 0 entries 
+odoo-1  | 2026-03-18 13:26:36,006 1 INFO spam odoo.addons.base.models.res_device: GC device logs delete 0 entries 
+odoo-1  | 2026-03-18 13:26:36,009 1 INFO spam odoo.addons.base.models.res_device: GC device logs delete 0 entries 
+odoo-1  | 2026-03-18 13:26:36,025 1 INFO spam odoo.addons.base.models.res_users: GC 'auth_totp.device' delete 0 entries 
+odoo-1  | 2026-03-18 13:26:36,039 1 INFO spam odoo.addons.base.models.ir_cron: Job 'Base: Auto-vacuum internal data' (1) done in 0.131s 
+odoo-1  | 2026-03-18 13:26:36,073 1 INFO spam odoo.addons.base.models.ir_cron: Job 'Base: Auto-vacuum internal data' (1) processed 0 records, 0 records remaining 
+odoo-1  | 2026-03-18 13:26:36,078 1 INFO spam odoo.addons.base.models.ir_cron: Job 'Base: Auto-vacuum internal data' (1) completed 
+odoo-1  | 2026-03-18 13:26:36,116 1 INFO spam odoo.addons.base.models.ir_cron: Job 'Base: Portal Users Deletion' (2) starting 
+odoo-1  | 2026-03-18 13:26:36,123 1 INFO spam odoo.addons.base.models.ir_cron: Job 'Base: Portal Users Deletion' (2) done in 0.007s 
+odoo-1  | 2026-03-18 13:26:36,132 1 INFO spam odoo.addons.base.models.ir_cron: Job 'Base: Portal Users Deletion' (2) processed 0 records, 0 records remaining 
+odoo-1  | 2026-03-18 13:26:36,136 1 INFO spam odoo.addons.base.models.ir_cron: Job 'Base: Portal Users Deletion' (2) completed 
+odoo-1  | 2026-03-18 13:26:56,464 1 INFO spam odoo.addons.base.models.res_users: Login successful for db:spam login:a.l.e.k.s.e.y.u@mail.ru from 172.20.0.1 
+odoo-1  | 2026-03-18 13:26:56,473 1 INFO spam werkzeug: 172.20.0.1 - - [18/Mar/2026 13:26:56] "POST /web/login HTTP/1.1" 303 - 32 0.032 0.978
+odoo-1  | 2026-03-18 13:26:56,491 1 INFO spam odoo.addons.base.models.res_device: User 2 inserts device log (EVCyeLQKfhBXYBTuZ9Ar40tdlUMbbg0aQDD_Udu_IU) 
+odoo-1  | 2026-03-18 13:26:56,772 1 INFO spam werkzeug: 172.20.0.1 - - [18/Mar/2026 13:26:56] "GET /odoo HTTP/1.1" 200 - 69 0.028 0.256
+odoo-1  | 2026-03-18 13:26:57,212 1 INFO spam werkzeug: 172.20.0.1 - - [18/Mar/2026 13:26:57] "GET /web/manifest.webmanifest HTTP/1.1" 200 - 7 0.009 0.008
+odoo-1  | 2026-03-18 13:26:57,292 1 INFO spam odoo.addons.base.models.assetsbundle: Generating a new asset bundle attachment /web/assets/ba037c6/bus.websocket_worker_assets.min.js (id:14) 
+odoo-1  | 2026-03-18 13:26:57,305 1 INFO spam werkzeug: 172.20.0.1 - - [18/Mar/2026 13:26:57] "GET /bus/websocket_worker_bundle?v=18.0-7 HTTP/1.1" 304 - 10 0.009 0.032
+odoo-1  | 2026-03-18 13:26:57,411 1 INFO spam werkzeug: 172.20.0.1 - - [18/Mar/2026 13:26:57] "GET /web/image?model=res.users&field=avatar_128&id=2 HTTP/1.1" 200 - 8 0.028 0.027
+odoo-1  | 2026-03-18 13:26:57,411 1 INFO spam werkzeug: 172.20.0.1 - - [18/Mar/2026 13:26:57] "GET /web/image/res.partner/3/avatar_128?unique=1773829544000 HTTP/1.1" 200 - 7 0.025 0.032
+odoo-1  | 2026-03-18 13:26:57,423 1 INFO spam werkzeug: 172.20.0.1 - - [18/Mar/2026 13:26:57] "GET /websocket?version=18.0-7 HTTP/1.1" 101 - 1 0.002 0.044
+odoo-1  | 2026-03-18 13:26:57,438 1 INFO spam werkzeug: 172.20.0.1 - - [18/Mar/2026 13:26:57] "POST /web/action/load HTTP/1.1" 200 - 10 0.023 0.047
+odoo-1  | 2026-03-18 13:26:57,550 1 INFO spam werkzeug: 172.20.0.1 - - [18/Mar/2026 13:26:57] "POST /web/dataset/call_kw/ir.module.module/get_views HTTP/1.1" 200 - 57 0.032 0.049
+odoo-1  | 2026-03-18 13:26:57,570 1 INFO spam werkzeug: 172.20.0.1 - - [18/Mar/2026 13:26:57] "POST /web/dataset/call_kw/ir.module.module/search_panel_select_range HTTP/1.1" 200 - 1 0.001 0.006
+odoo-1  | 2026-03-18 13:26:57,620 1 INFO spam werkzeug: 172.20.0.1 - - [18/Mar/2026 13:26:57] "POST /web/dataset/call_kw/ir.module.module/web_search_read HTTP/1.1" 200 - 4 0.005 0.042
+odoo-1  | 2026-03-18 13:26:57,620 1 INFO spam werkzeug: 172.20.0.1 - - [18/Mar/2026 13:26:57] "POST /web/dataset/call_kw/ir.module.module/search_panel_select_range HTTP/1.1" 200 - 52 0.033 0.022
+odoo-1  | 2026-03-18 13:26:57,740 1 INFO ? odoo.addons.bus.models.bus: Bus.loop listen imbus on db postgres 
+odoo-1  | 2026-03-18 13:27:00,602 1 INFO spam werkzeug: 172.20.0.1 - - [18/Mar/2026 13:27:00] "POST /web/action/load HTTP/1.1" 200 - 9 0.008 0.010
+odoo-1  | 2026-03-18 13:27:00,679 1 INFO spam werkzeug: 172.20.0.1 - - [18/Mar/2026 13:27:00] "POST /web/dataset/call_kw/res.config.settings/get_views HTTP/1.1" 200 - 10 0.014 0.024
+odoo-1  | 2026-03-18 13:27:00,728 1 INFO spam werkzeug: 172.20.0.1 - - [18/Mar/2026 13:27:00] "POST /web/dataset/call_kw/res.config.settings/onchange HTTP/1.1" 200 - 23 0.011 0.012
+odoo-1  | 2026-03-18 13:27:00,790 1 INFO spam werkzeug: 172.20.0.1 - - [18/Mar/2026 13:27:00] "POST /base_setup/demo_active HTTP/1.1" 200 - 2 0.002 0.004
+odoo-1  | 2026-03-18 13:27:00,814 1 INFO spam werkzeug: 172.20.0.1 - - [18/Mar/2026 13:27:00] "POST /base_setup/data HTTP/1.1" 200 - 6 0.003 0.004
+odoo-1  | 2026-03-18 13:27:17,256 1 INFO spam werkzeug: 172.20.0.1 - - [18/Mar/2026 13:27:17] "GET /odoo/settings?debug=1 HTTP/1.1" 200 - 21 0.016 0.026
+odoo-1  | 2026-03-18 13:27:17,382 1 INFO spam werkzeug: 172.20.0.1 - - [18/Mar/2026 13:27:17] "GET /web/webclient/load_menus/291c97e6e4dd6fb964b660e1ee72c69dcf3e71f84a5db8498fecefd9ea0714d6 HTTP/1.1" 200 - 49 0.044 0.038
+odoo-1  | 2026-03-18 13:27:17,568 1 INFO spam werkzeug: 172.20.0.1 - - [18/Mar/2026 13:27:17] "GET /web/manifest.webmanifest HTTP/1.1" 200 - 5 0.004 0.010
+odoo-1  | 2026-03-18 13:27:17,580 1 INFO spam werkzeug: 172.20.0.1 - - [18/Mar/2026 13:27:17] "GET /bus/websocket_worker_bundle?v=18.0-7 HTTP/1.1" 304 - 3 0.003 0.007
+odoo-1  | 2026-03-18 13:27:17,662 1 INFO spam werkzeug: 172.20.0.1 - - [18/Mar/2026 13:27:17] "GET /web/image?model=res.users&field=avatar_128&id=2 HTTP/1.1" 304 - 8 0.008 0.011
+odoo-1  | 2026-03-18 13:27:17,678 1 INFO spam werkzeug: 172.20.0.1 - - [18/Mar/2026 13:27:17] "POST /web/action/load HTTP/1.1" 200 - 10 0.005 0.010
+odoo-1  | 2026-03-18 13:27:17,707 1 INFO spam werkzeug: 172.20.0.1 - - [18/Mar/2026 13:27:17] "POST /web/dataset/call_kw/res.config.settings/get_views HTTP/1.1" 200 - 1 0.001 0.010
+odoo-1  | 2026-03-18 13:27:17,720 1 INFO spam werkzeug: 172.20.0.1 - - [18/Mar/2026 13:27:17] "GET /websocket?version=18.0-7 HTTP/1.1" 101 - 1 0.001 0.010
+odoo-1  | 2026-03-18 13:27:17,795 1 INFO spam werkzeug: 172.20.0.1 - - [18/Mar/2026 13:27:17] "POST /web/dataset/call_kw/res.config.settings/onchange HTTP/1.1" 200 - 8 0.008 0.014
+odoo-1  | 2026-03-18 13:27:17,880 1 INFO spam werkzeug: 172.20.0.1 - - [18/Mar/2026 13:27:17] "POST /base_setup/demo_active HTTP/1.1" 200 - 2 0.002 0.004
+odoo-1  | 2026-03-18 13:27:17,901 1 INFO spam werkzeug: 172.20.0.1 - - [18/Mar/2026 13:27:17] "POST /base_setup/data HTTP/1.1" 200 - 5 0.002 0.003
+odoo-1  | 2026-03-18 13:27:29,655 1 INFO spam werkzeug: 172.20.0.1 - - [18/Mar/2026 13:27:29] "POST /web/action/load HTTP/1.1" 200 - 10 0.006 0.010
+odoo-1  | 2026-03-18 13:27:29,696 1 INFO spam werkzeug: 172.20.0.1 - - [18/Mar/2026 13:27:29] "POST /web/dataset/call_kw/ir.module.module/get_views HTTP/1.1" 200 - 2 0.002 0.013
+odoo-1  | 2026-03-18 13:27:29,716 1 INFO spam werkzeug: 172.20.0.1 - - [18/Mar/2026 13:27:29] "POST /web/dataset/call_kw/ir.module.module/search_panel_select_range HTTP/1.1" 200 - 1 0.003 0.006
+odoo-1  | 2026-03-18 13:27:29,764 1 INFO spam werkzeug: 172.20.0.1 - - [18/Mar/2026 13:27:29] "POST /web/dataset/call_kw/ir.module.module/web_search_read HTTP/1.1" 200 - 3 0.004 0.037
+odoo-1  | 2026-03-18 13:27:29,771 1 INFO spam werkzeug: 172.20.0.1 - - [18/Mar/2026 13:27:29] "POST /web/dataset/call_kw/ir.module.module/search_panel_select_range HTTP/1.1" 200 - 50 0.037 0.025
+odoo-1  | 2026-03-18 13:27:31,570 1 INFO spam werkzeug: 172.20.0.1 - - [18/Mar/2026 13:27:31] "POST /web/dataset/call_kw/ir.module.module/search_panel_select_range HTTP/1.1" 200 - 50 0.042 0.021
+odoo-1  | 2026-03-18 13:27:31,581 1 INFO spam werkzeug: 172.20.0.1 - - [18/Mar/2026 13:27:31] "POST /web/dataset/call_kw/ir.module.module/web_search_read HTTP/1.1" 200 - 4 0.010 0.055
+odoo-1  | 2026-03-18 13:27:36,223 1 INFO spam odoo.addons.base.models.ir_cron: Job 'Base: Auto-vacuum internal data' (1) starting 
+odoo-1  | 2026-03-18 13:27:36,247 1 INFO spam odoo.addons.base.models.ir_attachment: filestore gc 1 checked, 0 removed 
+odoo-1  | 2026-03-18 13:27:36,293 1 INFO spam odoo.addons.base.models.res_users: GC'd 1 user log entries 
+odoo-1  | 2026-03-18 13:27:36,304 1 INFO spam odoo.addons.base.models.res_users: GC 'res.users.apikeys' delete 0 entries 
+odoo-1  | 2026-03-18 13:27:36,309 1 INFO spam odoo.addons.base.models.res_device: GC device logs delete 0 entries 
+odoo-1  | 2026-03-18 13:27:36,312 1 INFO spam odoo.addons.base.models.res_device: GC device logs delete 0 entries 
+odoo-1  | 2026-03-18 13:27:36,324 1 INFO spam odoo.addons.base.models.res_users: GC 'auth_totp.device' delete 0 entries 
+odoo-1  | 2026-03-18 13:27:36,335 1 INFO spam odoo.addons.base.models.ir_cron: Job 'Base: Auto-vacuum internal data' (1) done in 0.112s 
+odoo-1  | 2026-03-18 13:27:36,347 1 INFO spam odoo.addons.base.models.ir_cron: Job 'Base: Auto-vacuum internal data' (1) processed 0 records, 0 records remaining 
+odoo-1  | 2026-03-18 13:27:36,350 1 INFO spam odoo.addons.base.models.ir_cron: Job 'Base: Auto-vacuum internal data' (1) completed 
+odoo-1  | 2026-03-18 13:27:56,402 1 INFO spam werkzeug: 172.20.0.1 - - [18/Mar/2026 13:27:56] "POST /web/dataset/call_kw/ir.module.module/search_panel_select_range HTTP/1.1" 200 - 50 0.043 0.024
+odoo-1  | 2026-03-18 13:27:56,423 1 INFO spam werkzeug: 172.20.0.1 - - [18/Mar/2026 13:27:56] "POST /web/dataset/call_kw/ir.module.module/web_search_read HTTP/1.1" 200 - 2 0.009 0.004
+odoo-1  | 2026-03-18 13:27:59,426 1 INFO spam werkzeug: 172.20.0.1 - - [18/Mar/2026 13:27:59] "POST /web/dataset/call_kw/ir.module.module/search_panel_select_range HTTP/1.1" 200 - 50 0.038 0.023
+odoo-1  | 2026-03-18 13:27:59,437 1 INFO spam werkzeug: 172.20.0.1 - - [18/Mar/2026 13:27:59] "POST /web/dataset/call_kw/ir.module.module/web_search_read HTTP/1.1" 200 - 4 0.006 0.059
+odoo-1  | 2026-03-18 13:28:06,517 1 INFO spam werkzeug: 172.20.0.1 - - [18/Mar/2026 13:28:06] "POST /web/dataset/call_kw/ir.module.module/search_panel_select_range HTTP/1.1" 200 - 50 0.042 0.023
+odoo-1  | 2026-03-18 13:28:06,541 1 INFO spam werkzeug: 172.20.0.1 - - [18/Mar/2026 13:28:06] "POST /web/dataset/call_kw/ir.module.module/web_search_read HTTP/1.1" 200 - 2 0.003 0.003
+odoo-1  | 2026-03-18 13:28:08,416 1 INFO spam werkzeug: 172.20.0.1 - - [18/Mar/2026 13:28:08] "POST /web/dataset/call_kw/ir.module.module/search_panel_select_range HTTP/1.1" 200 - 50 0.036 0.022
+odoo-1  | 2026-03-18 13:28:08,427 1 INFO spam werkzeug: 172.20.0.1 - - [18/Mar/2026 13:28:08] "POST /web/dataset/call_kw/ir.module.module/web_search_read HTTP/1.1" 200 - 4 0.013 0.046
+odoo-1  | 2026-03-18 13:28:11,368 1 INFO spam werkzeug: 172.20.0.1 - - [18/Mar/2026 13:28:11] "POST /web/dataset/call_kw/ir.module.module/search_panel_select_range HTTP/1.1" 200 - 50 0.046 0.027
+odoo-1  | 2026-03-18 13:28:11,560 1 INFO spam werkzeug: 172.20.0.1 - - [18/Mar/2026 13:28:11] "POST /web/dataset/call_kw/ir.module.module/web_search_read HTTP/1.1" 200 - 4 0.009 0.165
+odoo-1  | 2026-03-18 13:28:11,792 1 INFO ? werkzeug: 172.20.0.1 - - [18/Mar/2026 13:28:11] "GET /website_crm/static/description/icon.png HTTP/1.1" 200 - 0 0.000 0.001
+odoo-1  | 2026-03-18 13:28:11,797 1 INFO ? werkzeug: 172.20.0.1 - - [18/Mar/2026 13:28:11] "GET /website_crm_partner_assign/static/description/icon.png HTTP/1.1" 200 - 0 0.000 0.001
+odoo-1  | 2026-03-18 13:28:11,801 1 INFO ? werkzeug: 172.20.0.1 - - [18/Mar/2026 13:28:11] "GET /account/static/description/l10n.png HTTP/1.1" 200 - 0 0.000 0.002
+odoo-1  | 2026-03-18 13:28:11,800 1 INFO ? werkzeug: 172.20.0.1 - - [18/Mar/2026 13:28:11] "GET /website_event_track/static/description/icon.png HTTP/1.1" 200 - 0 0.000 0.006
+odoo-1  | 2026-03-18 13:28:11,807 1 INFO ? werkzeug: 172.20.0.1 - - [18/Mar/2026 13:28:11] "GET /website_customer/static/description/icon.png HTTP/1.1" 200 - 0 0.000 0.011
+odoo-1  | 2026-03-18 13:28:11,808 1 INFO ? werkzeug: 172.20.0.1 - - [18/Mar/2026 13:28:11] "GET /website_event_sale/static/description/icon.png HTTP/1.1" 200 - 0 0.000 0.009
+odoo-1  | 2026-03-18 13:28:11,829 1 INFO ? werkzeug: 172.20.0.1 - - [18/Mar/2026 13:28:11] "GET /website_links/static/description/icon.png HTTP/1.1" 200 - 0 0.000 0.005
+odoo-1  | 2026-03-18 13:28:11,829 1 INFO ? werkzeug: 172.20.0.1 - - [18/Mar/2026 13:28:11] "GET /website_google_map/static/description/icon.png HTTP/1.1" 200 - 0 0.000 0.006
+odoo-1  | 2026-03-18 13:28:11,833 1 INFO ? werkzeug: 172.20.0.1 - - [18/Mar/2026 13:28:11] "GET /website_livechat/static/description/icon.png HTTP/1.1" 200 - 0 0.000 0.008
+odoo-1  | 2026-03-18 13:28:11,830 1 INFO ? werkzeug: 172.20.0.1 - - [18/Mar/2026 13:28:11] "GET /website_mass_mailing/static/description/icon.png HTTP/1.1" 200 - 0 0.000 0.007
+odoo-1  | 2026-03-18 13:28:11,831 1 INFO ? werkzeug: 172.20.0.1 - - [18/Mar/2026 13:28:11] "GET /website_partner/static/description/icon.png HTTP/1.1" 200 - 0 0.000 0.006
+odoo-1  | 2026-03-18 13:28:11,830 1 INFO ? werkzeug: 172.20.0.1 - - [18/Mar/2026 13:28:11] "GET /website_membership/static/description/icon.png HTTP/1.1" 200 - 0 0.000 0.006
+odoo-1  | 2026-03-18 13:28:11,851 1 INFO ? werkzeug: 172.20.0.1 - - [18/Mar/2026 13:28:11] "GET /website_payment/static/description/icon.png HTTP/1.1" 200 - 0 0.000 0.004
+odoo-1  | 2026-03-18 13:28:11,853 1 INFO ? werkzeug: 172.20.0.1 - - [18/Mar/2026 13:28:11] "GET /website_sale_collect/static/description/icon.png HTTP/1.1" 200 - 0 0.000 0.004
+odoo-1  | 2026-03-18 13:28:11,859 1 INFO ? werkzeug: 172.20.0.1 - - [18/Mar/2026 13:28:11] "GET /website_sale_comparison/static/description/icon.png HTTP/1.1" 200 - 0 0.000 0.010
+odoo-1  | 2026-03-18 13:28:11,859 1 INFO ? werkzeug: 172.20.0.1 - - [18/Mar/2026 13:28:11] "GET /website_sale_loyalty/static/description/icon.png HTTP/1.1" 200 - 0 0.000 0.012
+odoo-1  | 2026-03-18 13:28:11,864 1 INFO ? werkzeug: 172.20.0.1 - - [18/Mar/2026 13:28:11] "GET /website_sale_stock/static/description/icon.png HTTP/1.1" 200 - 0 0.000 0.014
+odoo-1  | 2026-03-18 13:28:11,865 1 INFO ? werkzeug: 172.20.0.1 - - [18/Mar/2026 13:28:11] "GET /website_project/static/description/icon.png HTTP/1.1" 200 - 0 0.000 0.017
+odoo-1  | 2026-03-18 13:28:11,877 1 INFO ? werkzeug: 172.20.0.1 - - [18/Mar/2026 13:28:11] "GET /website_sale_wishlist/static/description/icon.png HTTP/1.1" 200 - 0 0.000 0.003
+odoo-1  | 2026-03-18 13:28:11,878 1 INFO ? werkzeug: 172.20.0.1 - - [18/Mar/2026 13:28:11] "GET /website_forum/static/description/icon.png HTTP/1.1" 200 - 0 0.000 0.003
+odoo-1  | 2026-03-18 13:28:11,879 1 INFO ? werkzeug: 172.20.0.1 - - [18/Mar/2026 13:28:11] "GET /website_blog/static/description/icon.png HTTP/1.1" 200 - 0 0.000 0.004
+odoo-1  | 2026-03-18 13:28:14,352 1 INFO spam werkzeug: 172.20.0.1 - - [18/Mar/2026 13:28:14] "POST /web/dataset/call_kw/ir.module.module/search_panel_select_range HTTP/1.1" 200 - 50 0.037 0.023
+odoo-1  | 2026-03-18 13:28:14,364 1 INFO spam werkzeug: 172.20.0.1 - - [18/Mar/2026 13:28:14] "POST /web/dataset/call_kw/ir.module.module/web_search_read HTTP/1.1" 200 - 4 0.009 0.060
+odoo-1  | 2026-03-18 13:29:57,039 1 INFO spam werkzeug: 172.20.0.1 - - [18/Mar/2026 13:29:57] "POST /web/action/load HTTP/1.1" 200 - 9 0.004 0.008
+odoo-1  | 2026-03-18 13:29:57,087 1 INFO spam werkzeug: 172.20.0.1 - - [18/Mar/2026 13:29:57] "POST /web/dataset/call_kw/base.module.update/get_views HTTP/1.1" 200 - 12 0.007 0.012
+odoo-1  | 2026-03-18 13:29:57,106 1 INFO spam werkzeug: 172.20.0.1 - - [18/Mar/2026 13:29:57] "POST /web/dataset/call_kw/base.module.update/onchange HTTP/1.1" 200 - 2 0.002 0.003
+odoo-1  | 2026-03-18 13:29:58,927 1 INFO spam werkzeug: 172.20.0.1 - - [18/Mar/2026 13:29:58] "POST /web/dataset/call_kw/base.module.update/web_save HTTP/1.1" 200 - 5 0.006 0.034
+odoo-1  | 2026-03-18 13:29:58,944 1 INFO spam odoo.addons.base.models.ir_module: ALLOW access to module.update_list on [] to user a.l.e.k.s.e.y.u@mail.ru #2 via 172.20.0.1 
+odoo-1  | 2026-03-18 13:30:00,070 1 INFO spam werkzeug: 172.20.0.1 - - [18/Mar/2026 13:30:00] "POST /web/dataset/call_button/base.module.update/update_module HTTP/1.1" 200 - 1727 0.575 0.558
+odoo-1  | 2026-03-18 13:30:12,479 1 INFO spam werkzeug: 172.20.0.1 - - [18/Mar/2026 13:30:12] "POST /web/dataset/call_kw/ir.module.module/search_panel_select_range HTTP/1.1" 200 - 50 0.051 0.028
+odoo-1  | 2026-03-18 13:30:12,500 1 INFO spam werkzeug: 172.20.0.1 - - [18/Mar/2026 13:30:12] "POST /web/dataset/call_kw/ir.module.module/web_search_read HTTP/1.1" 200 - 2 0.007 0.006
+odoo-1  | 2026-03-18 13:30:15,456 1 INFO spam werkzeug: 172.20.0.1 - - [18/Mar/2026 13:30:15] "POST /web/dataset/call_kw/ir.module.module/search_panel_select_range HTTP/1.1" 200 - 50 0.039 0.024
+odoo-1  | 2026-03-18 13:30:15,469 1 INFO spam werkzeug: 172.20.0.1 - - [18/Mar/2026 13:30:15] "POST /web/dataset/call_kw/ir.module.module/web_search_read HTTP/1.1" 200 - 4 0.010 0.053
+odoo-1  | 2026-03-18 13:30:18,195 1 INFO spam werkzeug: 172.20.0.1 - - [18/Mar/2026 13:30:18] "POST /web/dataset/call_kw/base.module.update/onchange HTTP/1.1" 200 - 1 0.001 0.004
+odoo-1  | 2026-03-18 13:30:19,602 1 INFO spam werkzeug: 172.20.0.1 - - [18/Mar/2026 13:30:19] "POST /web/dataset/call_kw/base.module.update/web_save HTTP/1.1" 200 - 3 0.002 0.019
+odoo-1  | 2026-03-18 13:30:19,619 1 INFO spam odoo.addons.base.models.ir_module: ALLOW access to module.update_list on [] to user a.l.e.k.s.e.y.u@mail.ru #2 via 172.20.0.1 
+odoo-1  | 2026-03-18 13:30:20,704 1 INFO spam werkzeug: 172.20.0.1 - - [18/Mar/2026 13:30:20] "POST /web/dataset/call_button/base.module.update/update_module HTTP/1.1" 200 - 1723 0.601 0.491
