@@ -1,11 +1,11 @@
 {
-    'name': 'oodo_akel-la',
+    # Имя приложения - <odoo_мой_телеграмм_никнейм>
+    'name': 'odoo_akel-la',
     'version': '18.0.1.0',
-    'category': 'Sales',
-    'summary': 'Custom fields and logic for Sale Orders',
     'author': 'akel-la',
     'depends': [
-        'sale',
+        # sale - сам модуль, sale_management - его графическая часть.
+        'sale_management',
         'hr',
     ],
     'data': [
@@ -13,6 +13,7 @@
         'report/sale_report_templates.xml',
     ],
     'installable': True,
+    # Модуль - приложение к существующему, а не самостоятельный.
     'application': False,
     'license': 'LGPL-3',
 }

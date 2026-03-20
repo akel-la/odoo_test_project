@@ -1,1 +1,46 @@
 # Комментарии для себя.
+
+1) Значение по умолчанию - default:
+
+new_field = fields.Char(
+    string = 'New Field',
+    compute="_compute_new_field",
+    inverse="_inverse_new_field",
+    store=True,
+    readonly=False,
+    default = _get_default_new_field
+)
+
+compute - логика вычисления.
+compute="_compute_new_field" - метод автоматически расчитает значение поля на основе других данных, указанных в @api.depends.
+Поле обновляется при изменении связанных данных.
+
+store = True - физическое сохранение в БД.
+
+inverse="_inverce_new_field" - по умолчанию compute доступно только для чтения (даже при readonly=False), возволяет редактировать поле вручную.
+Срабатывает при изменении значения и сохранении.
+
+2) Изменение полей при изменении в графическом интерфейсе, о при этом пользователь может задать значение вручуню - @api.onchange('field_a'):
+
+@api.onchange('partner_id')
+def _onchange_partner_id(self):
+    self.phone = self.partner_id.phone
+
+3) Вычисляемые поля, поле пресчитывается автоматически при изменении зависимостей, причем как в интерфейсе, так и при сохранении в базу.
+
+total = fields.Float(compute='_compute_total', store=True)
+
+@api.depends('price', 'qty')
+def _compute_total(self):
+    for rec in self:
+        rec.total = rec.price * rec.qty
+
+
+
+Действия:
+
+1) Нажать на пункты меню -
+<menuitem i="menu_ideas" parent=menu_root" name="Ideas" sequence="10"
+action="action_list_ideas"/> 
+2) Кнопики в представлениях -
+3) Контекстные действия над объектом -

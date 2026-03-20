@@ -1,31 +1,29 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Файл отвечает за то, как выглядит карточка заказа.
+Комментарий второй строкой, так как на первой всегда должна быть
+строка xml ..., иначе будет ошибка. -->
 <odoo>
-    <record id="view_order_from_inherit_akel_la" model="ir.ui.view">
+    <record id="view_order_form_inherit_akel_la" model="ir.ui.view">
         <field name="name">sale.order.form.inherit.akel.la</field>
+        <!-- Указываем, какую стандартную модель мы расширяем -->
         <field name="model">sale.order</field>
+        <!-- Указываем ID оригинальной формы заказа продаж -->
         <field name="inherit_id" ref="sale.view_order_form"/>
         <field name="arch" type="xml">
-
-            <xpath expr="//field[@name='partner_id']" position="after">
-                <field name="issuing_officer_id"/>
-            </xpath>
-
-            <xpath expr="//group[@name='order_details']" position="inside">
-<!--
-                <field name="new_field"
-                  invisible="state == 'sale'"
-                  readonly="state == 'sent'"/>
--->
-                <field name="new_field"
+            <!-- Находим стандартное поле "payment_term_id", 
+            чтобы вставить поле "new_field" после него -->
+            <xpath expr="//field[@name='payment_term_id']" position="after">
+                <!-- Поле "ответственный за выдачу сотрудник"
+                required="1" - поле обязательное -->
+                <field name="delivery_responsible_id" required="1"/>
+                <!-- Поле "new_field" с динамическими характеристиками -->
+                <!-- (invisible) Если статус sale - поле невидимо.-->
+                <!-- (readonly) Если статус send - поле только для чтения -->
+                <field name="new_field" 
                        readonly="state == 'sent'"
-                       invisible="state in ['sale', 'done']"/>
-
+                       invisible="state == 'sale'"/>
             </xpath>
-        
         </field>
     </record>
 </odoo>
-              
-              
-              
-      
+
