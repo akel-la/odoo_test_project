@@ -16,6 +16,8 @@
                 <!-- Поле "ответственный за выдачу сотрудник"
                 required="1" - поле обязательное -->
                 <field name="delivery_responsible_id" required="1"/>
+                <!-- Добавляем наш флаг и делаем его полностью скрытым -->
+               <field name="is_first_onchange_date_or_lines" invisible="1"/>
                 <!-- Поле "new_field" с динамическими характеристиками -->
                 <!-- (invisible) Если статус sale - поле невидимо.-->
                 <!-- (readonly) Если статус send - поле только для чтения -->

@@ -34,6 +34,36 @@ class SaleOrder(models.Model):
         copy=False
     )
 
+    # Это первый запуск onchange?
+    # Не забыть скрыть в интерфейсе.
+    # Поле не начинается с _, так как будут проблемы с фреймворком odoo:
+    is_first_onchange_date_or_lines = fields.Boolean(
+        default = True,
+        # Не сохраняем поле в БД.
+        store=False,
+        )
+
+# date_order соотвествует - это поле Quotation Date.
+# order_line - таблица со списком товаров.
+    @api.onchange('order_line', 'date_order')
+    def _onchange_date_or_lines(self):
+
+        # Если флаг True - 
+        # меняем его на False и прекращаем работу:
+        if self.is_first_onchange_date_or_lines:
+            self.is_first_onchange_date_or_lines = False
+            return None
+
+        # Если мы только открыли интерфейс - строк нет И сумма == 0.
+        if not self.order_line and self.amount_total == 0:
+            return None
+
+
+        if self.date_order:
+            # Форматирование: Date + Total
+            date_str = self.date_order.strftime('%d/%m/%Y %H:%M:%S')
+            self.new_field = f"{date_str} + {self.amount_total:.2f}"
+
 
     @api.constrains('new_field')
     def _check_new_field_length(self):
@@ -46,10 +76,5 @@ class SaleOrder(models.Model):
                 raise ValidationError(_("Длина текста должна быть меньше 30 символов!"))
 
 
-    @api.onchange('order_line', 'date_order')
-    def _onchange_date_or_lines(self):
-        if self.date_order:
-            # Форматирование: Date + Total
-            date_str = self.date_order.strftime('%d/%m/%Y %H:%M:%S')
-            self.new_field = f"{date_str} + {self.amount_total:.2f}"
+
 
