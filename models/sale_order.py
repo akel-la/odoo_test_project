@@ -42,26 +42,33 @@ class SaleOrder(models.Model):
 
     # Мы в режиме, где поле нужно автоматически заменять?
     is_auto_change_mode = fields.Boolean(
-    default = False,
+    default = True,
     # stor = false - не сохраняем поле в БД, так как в БД
     # это поле нам не нужно, но при store = False, код перестает работать.
     store = True,
     )
 
+    # ТОЧНОЕ default значение Quotation_Date:
+#    inital_default_date = fields.Datetime(store=False)
+
 
     @api.onchange('order_line', 'date_order')
     def _onchange_date_or_lines(self):
 
-        # Получаем значение по умолчанию для Quotation Date:
+        # Если мы не в режиме автозамены:
+        if not self.is_auto_change_mode:
+            # Значит, пользователь вручную ввел значение,
+            # и нам не нужно его заменять:
+            return 
+
         default_quotation_date_string = self.default_get(['date_order']).get('date_order')
         default_quotation_date = fields.Datetime.to_datetime(default_quotation_date_string)
-
         # Если:
         # 1) Текущее значение Quotation Date == значению Quotation Date по умолчанию.
         # 2) Нет записей.
         # 3) Сумма == 0.
         if default_quotation_date == self.date_order and not self.order_line and self.amount_total == 0:
-            # Значит, пользователь еще не успел ничего создать и это первый запуск.
+            # Значит, пользователь еще не успел ничего вручную сделать и это первый запуск.
             # Разные default и onchange могут запускаться в разном порядке -
             # поэтому мы ничего не изменяем заканчиваем выполение функции:
             return 
@@ -73,6 +80,24 @@ class SaleOrder(models.Model):
             # Мы изменяем new_field:
             date_str = self.date_order.strftime('%d/%m/%Y %H:%M:%S')
             self.new_field = f"{date_str} + {self.amount_total:.2f}"
+
+
+    @api.onchange('new_field')
+    def _onchange_new_field(self):
+        calculated_new_field = f"{self.date_order.strftime('%d/%m/%Y %H:%M:%S')} + {self.amount_total:.2f}"
+        # Если:
+        # 1) Автоматически вычисляемое значение не равно текущему.
+        # 2) Значение не является пустым (пустая строка, None)
+        if self.new_field != calculated_new_field and self.new_field:
+            # Значит, пользователь вручную задал значение
+            # и больше оно переорпеделяться не будет.
+            self.is_auto_change_mode = False
+        # Если:
+        # 1) Значение было задано автоматически.
+        # 2) ИЛИ пользователь убрал вручную заданное значение.
+        else:
+            # То тогда мы снова в режиме автоматического вычисления значения:
+            self.is_auto_change_mode = True
 
           
 
