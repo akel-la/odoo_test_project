@@ -49,7 +49,7 @@ class SaleOrder(models.Model):
     )
 
     # ТОЧНОЕ default значение Quotation_Date:
-#    inital_default_date = fields.Datetime(store=False)
+    initial_default_date = fields.Datetime(store=False)
 
 
     @api.onchange('order_line', 'date_order')
@@ -61,13 +61,21 @@ class SaleOrder(models.Model):
             # и нам не нужно его заменять:
             return 
 
-        default_quotation_date_string = self.default_get(['date_order']).get('date_order')
-        default_quotation_date = fields.Datetime.to_datetime(default_quotation_date_string)
+        # Если в специальном поле 
+        # не сохранено значение по умолчанию для Quotation Date:
+        if not self.initial_default_date:
+            # Значит, это первое срабатывание этого onchange.
+            # Сохраняем значение, чтобы у нас было точное значение:
+            self.initial_default_date = self.date_order
+            
+            if not self.order_line and self.amount_total == 0:
+                return 
+
         # Если:
         # 1) Текущее значение Quotation Date == значению Quotation Date по умолчанию.
         # 2) Нет записей.
         # 3) Сумма == 0.
-        if default_quotation_date == self.date_order and not self.order_line and self.amount_total == 0:
+        if self.date_order == self.initial_default_date and not self.order_line and self.amount_total == 0:
             # Значит, пользователь еще не успел ничего вручную сделать и это первый запуск.
             # Разные default и onchange могут запускаться в разном порядке -
             # поэтому мы ничего не изменяем заканчиваем выполение функции:
