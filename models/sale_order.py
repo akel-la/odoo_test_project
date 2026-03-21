@@ -7,7 +7,7 @@ class SaleOrder(models.Model):
     _inherit = 'sale.order'
 
 
-    def _get_default_new_field(self):
+    def get_default_new_field(self):
         """
         Вычисление начального значения для поля new_field.
         """
@@ -26,7 +26,7 @@ class SaleOrder(models.Model):
 
     new_field = fields.Char(
         string='New Field', 
-        default=_get_default_new_field,
+        default=get_default_new_field,
         # По умолчанию, при нажатии кнопки "Дублировать" - 
         # копированние значений всех полей в новую запись.
         # copy=False - будет не копирование, а вызов default при
@@ -34,35 +34,89 @@ class SaleOrder(models.Model):
         copy=False
     )
 
-    # Это первый запуск onchange?
-    # Не забыть скрыть в интерфейсе.
-    # Поле не начинается с _, так как будут проблемы с фреймворком odoo:
-    is_first_onchange_date_or_lines = fields.Boolean(
-        default = True,
-        # Не сохраняем поле в БД.
-        store=False,
-        )
 
-# date_order соотвествует - это поле Quotation Date.
-# order_line - таблица со списком товаров.
+    # Самое первое значение поля new_field:
+    orig_new_field = fields.Char(
+        store = True,
+    )
+
+    # Мы в режиме, где поле нужно автоматически заменять?
+    is_auto_change_mode = fields.Boolean(
+    default = False,
+    # stor = false - не сохраняем поле в БД, так как в БД
+    # это поле нам не нужно, но при store = False, код перестает работать.
+    store = True,
+    )
+
+
     @api.onchange('order_line', 'date_order')
     def _onchange_date_or_lines(self):
 
-        # Если флаг True - 
-        # меняем его на False и прекращаем работу:
-        if self.is_first_onchange_date_or_lines:
-            self.is_first_onchange_date_or_lines = False
-            return None
+        # Получаем значение по умолчанию для Quotation Date:
+        default_quotation_date_string = self.default_get(['date_order']).get('date_order')
+        default_quotation_date = fields.Datetime.to_datetime(default_quotation_date_string)
 
-        # Если мы только открыли интерфейс - строк нет И сумма == 0.
-        if not self.order_line and self.amount_total == 0:
-            return None
-
-
-        if self.date_order:
-            # Форматирование: Date + Total
+        # Если:
+        # 1) Текущее значение Quotation Date == значению Quotation Date по умолчанию.
+        # 2) Нет записей.
+        # 3) Сумма == 0.
+        if default_quotation_date == self.date_order and not self.order_line and self.amount_total == 0:
+            # Значит, пользователь еще не успел ничего создать и это первый запуск.
+            # Разные default и onchange могут запускаться в разном порядке -
+            # поэтому мы ничего не изменяем заканчиваем выполение функции:
+            return 
+        # Во всех остальных случаях:
+        # 1) Изменение Quotation Date.
+        # 2) Появились записи.
+        # 3) Изменилась сумма: 
+        else:
+            # Мы изменяем new_field:
             date_str = self.date_order.strftime('%d/%m/%Y %H:%M:%S')
             self.new_field = f"{date_str} + {self.amount_total:.2f}"
+
+          
+
+
+
+
+
+
+        # Если:
+        # Первый запуск onchange.
+        # Нет записей.
+        # Сумма == 0.
+#        if not self.is_auto_change_mode and not self.order_line and self.amount_total == 0:
+            # Значит мы в первом автоматическом запуске - 
+            # меняем флаг и выходим, чтобы не изменить default значение:
+#            self.is_auto_change_mode = True
+#            self.new_field = "Отработал первый блок"
+#            return
+
+        # Если пользователь вручную сотрет дату в интерфейсе 
+        # (сделает поле пустым) и после этого добавит товар или изменит
+        # количество, Odoo вызовет onchange. Если в коде нет проверки,
+        # программа попытается выполнить .strftime() на пустом объекте
+        # (NoneType), и пользователь увидит красное окно с ошибкой
+        # сервера.
+
+        # Если даты нет, мы не можем сформировать строку в формате
+        # «Date + Total». Без этого условия в new_field может
+        # записаться что-то странное или код просто упадет.
+
+        # Если мы здесь -
+        # значит, изменения в Quotation Date или записях.
+        # date_str = self.date_order.strftime('%d/%m/%Y %H:%M:%S')
+        # if self.date_order or self.new_field != date_str:
+        #     date_str = self.date_order.strftime('%d/%m/%Y %H:%M:%S')
+        #     self.new_field = f"{date_str} + {self.amount_total:.2f}"
+#            self.new_field = f"Отработал второй блок {date_str}"
+
+        # Если здесь - значит, либо в режиме авто замены, либо уже есть записи:
+        # if self.date_order:
+        #     self.is_auto_change_mode = True
+        #     # Форматирование: Date + Total
+        #     date_str = self.date_order.strftime('%d/%m/%Y %H:%M:%S')
+        #     self.new_field = f"{date_str} + {self.amount_total:.2f}"
 
 
     @api.constrains('new_field')

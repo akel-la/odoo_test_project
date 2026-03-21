@@ -17,10 +17,12 @@
                 required="1" - поле обязательное -->
                 <field name="delivery_responsible_id" required="1"/>
                 <!-- Добавляем наш флаг и делаем его полностью скрытым -->
-               <field name="is_first_onchange_date_or_lines" invisible="1"/>
+               <field name="is_auto_change_mode" invisible="1"/>
+               <field name="orig_new_field" invisible="1"/>
                 <!-- Поле "new_field" с динамическими характеристиками -->
                 <!-- (invisible) Если статус sale - поле невидимо.-->
                 <!-- (readonly) Если статус send - поле только для чтения -->
+                <!-- Для sent и sale важно использовать одинарные кавычки. -->
                 <field name="new_field" 
                        readonly="state == 'sent'"
                        invisible="state == 'sale'"/>
