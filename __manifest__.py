@@ -9,6 +9,8 @@
         'hr',
     ],
     'data': [
+        # Права доступа:
+        'security/ir.model.access.csv',
         'views/sale_order_views.xml',
         'report/sale_report_templates.xml',
     ],

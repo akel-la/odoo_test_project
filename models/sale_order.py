@@ -3,8 +3,67 @@ import string
 from odoo import models, fields, api, _
 from odoo.exceptions import ValidationError
 
+class SaleOrderStateCache(models.Model):
+    """
+    Поля, которые расположены здесь:
+    1) Не 'загрязняют' реальную БД,
+    как если бы мы сделали их в основной модели с store = True.
+    2) Сохраняют свое значение между вызовами depends, onchange и.т.д.,
+    3) Сохраняют значения при перезагрузке страницы.
+    """
+    _name = 'sale.order.state.cache'
+    _description = 'Temporary State for Sale Order'
+
+    # Значение поля получается автоматически - True,
+    # Значение поля задано пользователем и не должно изменяться - False.
+    is_auto_change = fields.Boolean(default=True)
+    # При всех процессах, происходящих в начале работы - True,
+    # После первых действий пользователя - False и больше не меняется.
+    is_init_process = fields.Boolean(default=True)
+    # Посленее автоматически заданное значение поля new field:
+    last_auto_new_field_val = fields.Char()
+
 class SaleOrder(models.Model):
     _inherit = 'sale.order'
+
+    # Каскадное удаление - чтобы не оставлять лишний мусор в БД.
+    state_cache_id = fields.Many2one(
+        'sale.order.state.cache', 
+        string="State Cache",
+        ondelete="cascade"
+        )
+
+    # Related поля:
+    is_auto_change = fields.Boolean(
+        related='state_cache_id.is_auto_change',
+        readonly=False,
+        store=True,
+    )
+
+    is_init_process = fields.Boolean(
+        related='state_cache_id.is_init_process',
+        readonly=False,
+        store=True,
+    )
+    
+    last_auto_new_field_val = fields.Char(
+        related='state_cache_id.last_auto_new_field_val',
+        readonly=False,
+        store=True,
+    )
+
+    # Инициализация кеша при создании или открытии:
+    @api.model
+    def default_get(self, fields_list):
+        res = super(SaleOrder, self).default_get(fields_list)
+        # Создаем запись в кэше сразу при открытии формы создания
+        cache = self.env['sale.order.state.cache'].create({})
+        res.update({
+            'state_cache_id': cache.id,
+            'is_auto_change': cache.is_auto_change,
+            'is_init_process': cache.is_init_process,
+        })
+        return res
 
 
     def get_default_new_field(self):
@@ -30,78 +89,94 @@ class SaleOrder(models.Model):
         # копированние значений всех полей в новую запись.
         # copy=False - будет не копирование, а вызов default при
         # дублированнии.
-        copy=False
+        copy=False,
+        # Поле с атрибутом compute не предназначено для ручного ввода,
+        # поэтому, чтобы ручной ввод фиксировался, добавляем:
+        readonly=False,
+        store=True,
+        compute="_depends_new_field",
     )
 
-    # Храним default значение new_field
-    default_new_field = fields.Char(store = False)
-    # Мы в режиме авто изменения?    
-    is_auto_change_mode = fields.Boolean(store = False, default = True)
-    # Последнее значение date_order:
-    last_date_order = fields.Char(store = False)
-    my_debug = fields.Char(store = False)
-
-
-    @api.onchange('order_line', 'date_order', 'amount_total')
-    def _onchange_date_or_lines(self):
+    @api.depends('order_line', 'date_order', 'amount_total')
+    def _depends_date_or_lines(self):
         """
         Любое из следующих изменений:
         Quotation Date (date_order)
         Товары (order_line).
+        Amount total.
         """
-        # При любом изменении Quotation Date
-        # отработает onchange и атрибут сохранит значение:
-        self.last_date_order = self.date_order
+        # Если:
+        if self.is_init_process:
 
-        # (не будет работать, если default значение поля new_field
-        # может принимать значения вроде: False, "", None, и.т.д.)
-        # Если нет сохраненного default значения:
-        if not self.default_new_field:
-            # Значит, этот onchange сработал первый раз, поэтому:
+            # Значит, это обязательный
+            # автоматический вызов в начале работы.
+            # onchange, depends и.т.д. у которых сработал этот if -
+            # не меняют поля с default значениями.
+            return
 
-            # 1) Присвоим значение:
-            self.default_new_field = self.new_field
-            # 2) Изменим флаг - последующие вызовы onchange будут 
-            # автоматически изменять new_field:
-            self.is_auto_change_mode = True 
-            # 3) Выйдем, чтобы автоматически ничего не менять:
-            return 
+        # Если мы здесь - значит, все init уже отработали.
 
-        # Если мы здесь - значит, это точно не первый запуск onchange.
+        # Если в режиме авто обновления:
+        if self.is_auto_change:
 
-        # Если НЕ в режиме авто изменения поля:
-        if not self.is_auto_change_mode:
-            # Значит - никаких изменений, выходим:
-            return 
+            # Обновляем значение new field по формуле:
+            date_str = self.date_order.strftime('%d/%m/%Y %H:%M:%S')
+            self.new_field = f"{date_str} + {self.amount_total:.2f}"
 
-        # Во всех остальных случаях - изменяем:
-        date_str = self.date_order.strftime('%d/%m/%Y %H:%M:%S')
-        self.new_field = f"{date_str} + {self.amount_total:.2f}"
+            # Сохраняем значение последнего авто обновления:
+            self.last_auto_new_field_val = self.new_field
+            return
+
+        # В противном случае:
+        else:
+            # Выходим, чтобы не изменять ручной ввод:
+            return
 
 
-    @api.onchange('new_field')
-    def _onchange_new_field(self):
+    @api.depends('new_field')
+    def _depends_new_field(self):
         """
         Изменение new_field - ручное или автоматическое.
         """
-        # Нужно понять - new field изменили вручную или автоматически:
-        date_str = fields.Datetime.to_datetime(self.last_date_order).strftime('%d/%m/%Y %H:%M:%S')
-        calculated_new_field = f"{date_str} + {self.amount_total:.2f}"
-        # (не будет работать, если польователь введет значение new_field,
-        # которое будет совпадать с автоподстановкой - тогда будем считать,
-        # что пользователь хочет вернуть режим авто подстановки)
-        # Если текущее значени new_field:
-        # НЕ совпадает с тем, что подставляется автоматически
-        if self.new_field != str(calculated_new_field):
-            self.my_debug = f"new_field: {self.new_field} != calcutated_new_field: {calculated_new_field} "
-            # Значит, это ручной ввод пользователя.
-            # Изменяем флаг, чтобы отключить авто подстановку:
-            self.is_auto_change_mode = False
+        # Если:
+        if self.is_init_process:
+            # Значит, это обязательный
+            # автоматический вызов в начале работы.
+            # onchange, depends и.т.д. у которых сработал этот if -
+            # не меняют поля с default значениями.
+
+            # Последний автоматический вызов среди всех onchange 
+            # и depends меняет значение флага:
+            self.is_init_process = False
+
+            # Последний автоматически вызываемый метод,
+            # задающий значение new_field - копирует это значение
+            # в переменную, хранящую последнее авто значение.
+            self.last_auto_new_field_val = self.new_field
+            return
+
+        # Если мы здесь - значит, все авто вызовы уже сделаны.
+
+        # Если значение new field совпадает с переменной, хранящей 
+        # последнее автоматически генерируемое значение для new_field: 
+        if self.new_field == self.last_auto_new_field_val:
+            # Значит, это авто обновление, выходим:
             return
         # В противном случае:
         else:
-            # Пользователь снова хочет включить режим автоподстановки:
-            self.is_auto_change_mode = True
+            # Значит, это пользователь вручную ввел значение.
+            # Чтобы это вручную введенно значение не изменялось - 
+            # Меняем флаг:
+            self.is_auto_change = False
+            return 
+    
+    @api.onchange('new_field')
+    def _onchange_new_field(self):
+        """
+        Только для обработки ручного ввода:
+        """
+        if self.new_field != self.last_auto_new_field_val:
+            self.is_auto_change = False
 
 
     def _check_new_field_length(self):
