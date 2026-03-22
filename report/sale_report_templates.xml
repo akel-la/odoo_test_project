@@ -5,8 +5,7 @@
         <xpath expr="//div[@class='page']" position="after">
             <div style="margin-top: 10px; margin-bottom: 10px; font-size: 1.1em; border-bottom: 1px solid #eee; padding-bottom: 10px;">
                 <t t-if="doc.new_field">
-                    <strong>New Field: </strong>
-                    <span t-field="doc.new_field"/>
+                    <strong>New Field: </strong> <span t-field="doc.new_field"/>
                 </t>
                 <t t-else="">
                     <strong style="color: red;">Поле New Field пустое!!!</strong>
