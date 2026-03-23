@@ -1,14 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
     <template id="report_saleorder_document_inherit_akel_la" inherit_id="sale.report_saleorder_document">
-        <!-- Находим основной контейнер страницы и вставляем в самое начало -->
-        <xpath expr="//div[@class='page']" position="after">
-            <div style="margin-top: 10px; margin-bottom: 10px; font-size: 1.1em; border-bottom: 1px solid #eee; padding-bottom: 10px;">
+        <!-- Настраиваем, куда вставить New Field -->
+        <xpath expr="//div[@id='informations']" position="after">
+            <div class="mt-3 mb-3 pb-2" style="border-bottom: 1px solid #eee;">
                 <t t-if="doc.new_field">
                     <strong>New Field: </strong> <span t-field="doc.new_field"/>
                 </t>
                 <t t-else="">
-                    <strong style="color: red;">Поле New Field пустое!!!</strong>
+                    <!-- Предупреждение при печати: -->
+                    <strong class="text-danger">Поле New Field пустое!!!</strong>
                 </t>
             </div>
         </xpath>

@@ -61,38 +61,41 @@ class SaleOrder(models.Model):
     is_auto_change = fields.Boolean(
         related='state_cache_id.is_auto_change',
         readonly=False,
-        store=True,
+        store=False,
     )
 
     is_init_process = fields.Boolean(
         related='state_cache_id.is_init_process',
         readonly=False,
-        store=True,
+        store=False,
     )
     
     last_auto_new_field_val = fields.Char(
         related='state_cache_id.last_auto_new_field_val',
         readonly=False,
-        store=True,
+        store=False,
     )
 
     # Инициализация при создании или открытии:
     @api.model
     def default_get(self, fields_list):
-        res = super(SaleOrder, self).default_get(fields_list)
+        res = super().default_get(fields_list)
         # Создаем запись сразу при открытии формы создания:
         cache = self.env['sale.order.state.cache'].create({})
         res.update({
+            # Для надежности, чтобы значения точно подтянулись:
             'state_cache_id': cache.id,
             'is_auto_change': cache.is_auto_change,
             'is_init_process': cache.is_init_process,
         })
         return res
 
-
-    def get_default_new_field(self):
+    # Методы, которые используются внутри класса, называются с "_" 
+    # в начале, но с полями так не делаем, так как odoo их по особому
+    # обрабатывает.
+    def _get_default_new_field(self):
         """
-        Вычисление начального значения для поля new_field.
+        Для default значения new_field.
         """
         letters = string.ascii_letters
         return ''.join(random.choice(letters) for i in range(10))
@@ -108,7 +111,9 @@ class SaleOrder(models.Model):
     
     new_field = fields.Char(
         string='New Field', 
-        default=get_default_new_field,
+        # У odoo могут быть проблемы на этапе инициализации, чтобы их
+        # не было -используем вызов через lambda:
+        default=lambda self: self._get_default_new_field(),
         # По умолчанию, при нажатии кнопки "Дублировать" - 
         # копированние значений всех полей в новую запись.
         # copy=False - будет не копирование, а вызов default при
@@ -118,10 +123,13 @@ class SaleOrder(models.Model):
         # поэтому, чтобы ручной ввод фиксировался, добавляем:
         readonly=False,
         store=True,
-        compute="_depends_date_or_lines",
+        compute="_depends_date_or_lines"
     )
 
-    @api.depends('order_line', 'date_order', 'amount_total')
+    # order_line - записи.
+    # date_order - Quotation Date.
+    # amount_total - тут не нужен, так как он уже автоматически расчитывается.
+    @api.depends('order_line', 'date_order')
     def _depends_date_or_lines(self):
         """
         Любое из следующих изменений:
@@ -129,32 +137,35 @@ class SaleOrder(models.Model):
         Товары (order_line).
         Amount total.
         """
-        # Если:
-        if self.is_init_process:
+        # В compute, depends и прочих подобных местах обязательно
+        # (иногда - желательно) проходить списком по self, иначе могут
+        #  быть проблемы при сохраненни нескольких записей:
+        for order in self:
+            # Если:
+            if order.is_init_process:
 
-            # Значит, это обязательный
-            # автоматический вызов в начале работы.
-            # onchange, depends и.т.д. у которых сработал этот if -
-            # не меняют поля с default значениями.
-            return
+                # Значит, это обязательный
+                # автоматический вызов в начале работы.
+                # onchange, depends и.т.д. у которых сработал этот if -
+                # не меняют поля с default значениями.
+                continue
 
-        # Если мы здесь - значит, все init уже отработали.
+            # Если мы здесь - значит, все init уже отработали.
 
-        # Если в режиме авто обновления:
-        if self.is_auto_change:
+            # Если в режиме авто обновления:
+            if order.is_auto_change:
 
-            # Обновляем значение new field по формуле:
-            date_str = self.date_order.strftime('%d/%m/%Y %H:%M:%S')
-            self.new_field = f"{date_str} + {self.amount_total:.2f}"
+                # Обновляем значение new field по формуле:
+                # Если пользователь удалил значение поля Quotation Date - то берем текущее время,
+                # Если пользователь ввел в поле не корректное значение - будет ошибка:
+                date_str = order.date_order.strftime('%d/%m/%Y %H:%M:%S') or fields.Datetime.now()
+                order.new_field = f"{date_str} + {order.amount_total:.2f}"
 
-            # Сохраняем значение последнего авто обновления:
-            self.last_auto_new_field_val = self.new_field
-            return
+                # Сохраняем значение последнего авто обновления:
+                order.last_auto_new_field_val = order.new_field
 
-        # В противном случае:
-        else:
-            # Выходим, чтобы не изменять ручной ввод:
-            return
+            # В противном случае:
+            # Псосто выходим, чтобы не изменять ручной ввод.
 
     
     @api.onchange('new_field')
@@ -162,43 +173,42 @@ class SaleOrder(models.Model):
         """
         Только для обработки ручного ввода:
         """
-        # Если:
-        if self.is_init_process:
-            # Значит, это обязательный
-            # автоматический вызов в начале работы.
-            # onchange, depends и.т.д. у которых сработал этот if -
-            # не меняют поля с default значениями.
+        for order in self:
+            # Если:
+            if order.is_init_process:
+                # Значит, это обязательный
+                # автоматический вызов в начале работы.
+                # onchange, depends и.т.д. у которых сработал этот if -
+                # не меняют поля с default значениями.
 
-            # Последний автоматический вызов среди всех onchange 
-            # и depends меняет значение флага:
-            self.is_init_process = False
+                # Последний автоматический вызов среди всех onchange 
+                # и depends меняет значение флага:
+                order.is_init_process = False
 
-            # Последний автоматически вызываемый метод,
-            # задающий значение new_field - копирует это значение
-            # в переменную, хранящую последнее авто значение.
-            self.last_auto_new_field_val = self.new_field
-            return
+                # Последний автоматически вызываемый метод,
+                # задающий значение new_field - копирует это значение
+                # в переменную, хранящую последнее авто значение.
+                order.last_auto_new_field_val = order.new_field
+                return
 
-        # Если мы здесь - значит, все авто вызовы уже сделаны.
+            # Если мы здесь - значит, все авто вызовы уже сделаны.
 
-        # Если значение new field совпадает с переменной, хранящей 
-        # последнее автоматически генерируемое значение для new_field: 
-        if self.new_field == self.last_auto_new_field_val:
-            # Значит, это авто обновление, выходим:
-            return
-        # В противном случае:
-        else:
-            # Значит, это пользователь вручную ввел значение.
-            # Чтобы это вручную введенно значение не изменялось - 
-            # Меняем флаг:
-            self.is_auto_change = False
-            return 
+            # Защита от некоторых специфичных значений, вроде пустых полей:
+            current_val = order.new_field or ""
+            last_auto_val = order.last_auto_new_field_val or ""
 
+            # Если значение new field НЕ совпадает с переменной, хранящей 
+            # последнее автоматически генерируемое значение для new_field: 
+            if current_val != last_auto_val:
+                # Значит, это пользователь вручную ввел значение.
+                # Чтобы это вручную введено значение не изменялось - 
+                # Меняем флаг:
+                order.is_auto_change = False
 
+    @api.constrains('new_field')
     def _check_new_field_length(self):
         """
-        constarins - вызываестя в момент записи в БД,
-        работает и в API и в браузере.
+        constarins - вызываестя перед записью в БД.
         """
         for record in self:
             if record.new_field and len(record.new_field) > 30:

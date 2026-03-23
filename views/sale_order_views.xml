@@ -15,16 +15,19 @@
             <xpath expr="//field[@name='payment_term_id']" position="after">
                 <!-- Добавляем невидимые флаги.
                 Если убрать invisible="1" - можно посмотреть на то,
-                как они изменяются во время работы в интерфейсе -->
-                <field name="is_auto_change" invisible="1"/>
-                <field name="is_init_process" invisible="1"/>
-                <field name="last_auto_new_field_val" invisible="1"/>
+                как они изменяются во время работы в интерфейсе.
+                force_save="1" - заставляет odoo учитывать их изменения,
+                даже если они не видимы. -->
+                <field name="is_auto_change" invisible="1" force_save="1"/>
+                <field name="is_init_process" invisible="1" force_save="1"/>
+                <field name="last_auto_new_field_val" invisible="1" force_save="1"/>
                 <!-- Поле "ответственный за выдачу сотрудник"
                 required="1" - поле обязательное -->
                 <field name="delivery_responsible_id" required="1"/>
                 <!-- Поле "new_field" с динамическими характеристиками -->
-                <!-- (readonly) Если статус send - поле только для чтения -->
-                <!-- Для sent и sale важно использовать одинарные кавычки. -->
+                <!-- настройки видимости и изменяемости в такой форме, 
+                потому что odoo иногда скрывает поля, которые становятся 
+                readonly, и делает прочую 'самодеятельность' -->
                 <field name="new_field"
                        force_save="1"
                        readonly="state != 'draft'"

@@ -27,11 +27,18 @@ services:
       # а odoo - от лица пользователя odoo,
       # который не является суперпользователем:
         - "/var/lib/odoo:size=512M,mode=1777"
-        - "/var/lib/postgresql/data:size=1G,mode=1777"
     volumes:
       - .:/mnt/extra-addons/odoo_akel_la
-    command: odoo --addons-path=/usr/lib/python3/dist-packages/odoo/addons,/mnt/extra-addons
+    command: >
+      odoo --addons-path=/usr/lib/python3/dist-packages/odoo/addons,/mnt/extra-addons
+      -d test_db
+      -i base,odoo_akel_la
+      --db_host=db
+      --db_user=odoo
+      --db_password=odoo
     environment:
-      - DB_HOST=db
-      - DB_USER=odoo
-      - DB_PASSWORD=odoo
+      - HOST=db
+      - USER=odoo
+      - PASSWORD=odoo
+      - ODOO_RC_ADMIN_PASSWORD=admin
+      - ODOO_DB_NAME=test_db

@@ -1,0 +1,46 @@
+services:
+  db:
+    image: postgres:16
+    environment:
+      - POSTGRES_DB=postgres
+      - POSTGRES_PASSWORD=odoo
+      - POSTGRES_USER=odoo
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+    # Все хранится в оперативной памяти - 
+    # авто удаление, чтобы не загрязнять память томами при работе.
+    tmpfs:
+      - /var/lib/postgresql/data
+
+  odoo:
+    image: odoo:18.0
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "8069:8069"
+    tmpfs:
+      # Docker по умолчанию работает от лица root, 
+      # а odoo - от лица пользователя odoo,
+      # который не является суперпользователем:
+        - "/var/lib/odoo:size=512M,mode=1777"
+    volumes:
+      - .:/mnt/extra-addons/odoo_akel_la
+    command: odoo -i odoo_akel_la --db-filter=
+      sh -c "odoo -d postgres -r odoo -w odoo --db_host=db -i odoo_akel_la --stop-after-init && 
+             odoo -d postgres -r odoo -w odoo --db_host=db --dev=all"
+#    command: >
+#      sh -c "odoo -d postgres -i odoo_akel_la --stop-after-init && odoo -d postgres"
+
+#       --addons-path=/usr/lib/python3/dist-packages/odoo/addons,/mnt/extra-addons
+#       -d postgres
+#       -u odoo_akel_la
+#       -i odoo_akel_la"
+    environment:
+      - HOST=db
+      - USER=odoo
+      - PASSWORD=odoo
+
