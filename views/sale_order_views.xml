@@ -13,21 +13,21 @@
             <!-- Находим стандартное поле "payment_term_id", 
             чтобы вставить поле "new_field" после него -->
             <xpath expr="//field[@name='payment_term_id']" position="after">
-                <!-- Добавляем невидимые флаги: invisible="1" -->
-                <field name="is_auto_change"/>
-                <field name="is_init_process"/>
-                <field name="last_auto_new_field_val"/>
+                <!-- Добавляем невидимые флаги.
+                Если убрать invisible="1" - можно посмотреть на то,
+                как они изменяются во время работы в интерфейсе -->
+                <field name="is_auto_change" invisible="1"/>
+                <field name="is_init_process" invisible="1"/>
+                <field name="last_auto_new_field_val" invisible="1"/>
                 <!-- Поле "ответственный за выдачу сотрудник"
                 required="1" - поле обязательное -->
                 <field name="delivery_responsible_id" required="1"/>
                 <!-- Поле "new_field" с динамическими характеристиками -->
-                <!-- (invisible) Если статус sale - поле невидимо.-->
                 <!-- (readonly) Если статус send - поле только для чтения -->
                 <!-- Для sent и sale важно использовать одинарные кавычки. -->
-                <!-- (Дополнительно) Ограничение на 30 символов в форме ввода-->
                 <field name="new_field"
                        force_save="1"
-                       readonly="state == 'sent'"
+                       readonly="state != 'draft'"
                        invisible="state == 'sale'"
                 />
             </xpath>

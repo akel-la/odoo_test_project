@@ -5,11 +5,10 @@ from odoo.exceptions import ValidationError
 
 class SaleOrderStateCache(models.Model):
     """
-    Поля, которые расположены здесь:
-    1) Не 'загрязняют' реальную БД,
-    как если бы мы сделали их в основной модели с store = True.
-    2) Сохраняют свое значение между вызовами depends, onchange и.т.д.,
-    3) Сохраняют значения при перезагрузке страницы.
+    Отдельная таблица, чтобы:
+    1) "не загрязнять" вспомогательными полями таблицу sale_order.
+    2) Поля сохраняли значения между вызовами depends, onchange и.т.д.,
+    3) Поля сохраняли значения при перезагрузке страницы.
     """
     _name = 'sale.order.state.cache'
     _description = 'Temporary State for Sale Order'
@@ -19,17 +18,42 @@ class SaleOrderStateCache(models.Model):
     is_auto_change = fields.Boolean(default=True)
     # При всех процессах, происходящих в начале работы - True,
     # После первых действий пользователя - False и больше не меняется.
+    # (если потом потребуется, чтобы при определенных значениях new field
+    # автоматически вычисляемое значение снова начало работать - это 
+    # можно будет легко сделать)
     is_init_process = fields.Boolean(default=True)
-    # Посленее автоматически заданное значение поля new field:
+    # Последнее автоматически заданное значение поля new field:
     last_auto_new_field_val = fields.Char()
+
+    @api.model
+    def _gc_unused_cache(self):
+        """
+        Метод, запускаемый для автоматического удаления мусора -
+        флагов и скрытых полей, которые нужны были только для того,
+        чтобы работать в режиме создания записей из основной таблицы.
+        Есть последовательность действий, при которой записи в этой таблице
+        будут созданы, хотя соответствующей записи из SaleOrder не будет.
+        Для удаления мусора в таких случаях - нужен этот метод.
+        """
+        self.env.cr.execute("""
+        SELECT id FROM sale_order_state_cache
+        WHERE id NOT IN (
+            SELECT state_cache_id FROM sale_order
+            WHERE state_cache_id IS NOT NULL
+        )
+        """)
+        ids_to_delete = [row[0] for row in self.env.cr.fetchall()]
+        if ids_to_delete:
+            self.browse(ids_to_delete).unlink()
 
 class SaleOrder(models.Model):
     _inherit = 'sale.order'
 
-    # Каскадное удаление - чтобы не оставлять лишний мусор в БД.
     state_cache_id = fields.Many2one(
         'sale.order.state.cache', 
         string="State Cache",
+        # Очистка мусора - если запись из основной таблицы была удалена,
+        # то связанные записи-флаги тоже будут удалены.
         ondelete="cascade"
         )
 
@@ -52,11 +76,11 @@ class SaleOrder(models.Model):
         store=True,
     )
 
-    # Инициализация кеша при создании или открытии:
+    # Инициализация при создании или открытии:
     @api.model
     def default_get(self, fields_list):
         res = super(SaleOrder, self).default_get(fields_list)
-        # Создаем запись в кэше сразу при открытии формы создания
+        # Создаем запись сразу при открытии формы создания:
         cache = self.env['sale.order.state.cache'].create({})
         res.update({
             'state_cache_id': cache.id,
@@ -94,7 +118,7 @@ class SaleOrder(models.Model):
         # поэтому, чтобы ручной ввод фиксировался, добавляем:
         readonly=False,
         store=True,
-        compute="_depends_new_field",
+        compute="_depends_date_or_lines",
     )
 
     @api.depends('order_line', 'date_order', 'amount_total')
@@ -132,11 +156,11 @@ class SaleOrder(models.Model):
             # Выходим, чтобы не изменять ручной ввод:
             return
 
-
-    @api.depends('new_field')
-    def _depends_new_field(self):
+    
+    @api.onchange('new_field')
+    def _onchange_new_field(self):
         """
-        Изменение new_field - ручное или автоматическое.
+        Только для обработки ручного ввода:
         """
         # Если:
         if self.is_init_process:
@@ -169,14 +193,6 @@ class SaleOrder(models.Model):
             # Меняем флаг:
             self.is_auto_change = False
             return 
-    
-    @api.onchange('new_field')
-    def _onchange_new_field(self):
-        """
-        Только для обработки ручного ввода:
-        """
-        if self.new_field != self.last_auto_new_field_val:
-            self.is_auto_change = False
 
 
     def _check_new_field_length(self):

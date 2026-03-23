@@ -1,7 +1,7 @@
 {
     # Имя приложения - <odoo_мой_телеграмм_никнейм>
     'name': 'odoo_akel-la',
-    'version': '18.0.1.0',
+    'version': '18.0.1.0.0',
     'author': 'akel-la',
     'depends': [
         # sale - сам модуль, sale_management - его графическая часть.
